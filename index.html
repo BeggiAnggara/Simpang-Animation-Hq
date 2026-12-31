@@ -1,1 +1,149 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>SIMPANG ANIMATION HQ</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#172033;--gold:#d9b65b;--muted:#929bb0;--line:#283247;--green:#40c995}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f4f5f8;font-family:Arial,sans-serif}
+header{height:65px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090d18;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--gold);font-size:25px}
+header small{color:var(--muted)}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:225px;padding:20px 12px;border-right:1px solid var(--line);flex-shrink:0}
+.nav{width:100%;text-align:left;padding:13px;border:0;background:none;color:#b9c1d0;border-radius:8px;margin-bottom:5px;font-size:14px;cursor:pointer}
+.nav.active,.nav:hover{background:#222b3e;color:var(--gold)}
+main{padding:25px;width:100%;max-width:1300px;margin:auto}
+h1{font-size:25px;margin:0 0 8px}
+h2{font-size:17px;margin:0 0 16px}
+p,.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:23px}
+.tag{font-size:11px;color:var(--green);border:1px solid #276b57;padding:6px 10px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}
+.metric{font-size:26px;font-weight:bold;margin:10px 0}
+.gold{color:var(--gold)}
+.section{margin-top:24px}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.avatar{width:36px;height:36px;display:grid;place-items:center;background:#26334a;border-radius:10px;color:var(--gold);font-weight:bold;flex-shrink:0}
+.person{display:flex;align-items:center;gap:10px;min-width:0}
+.person b{font-size:13px}
+.person small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+button{cursor:pointer}
+.action{background:var(--gold);color:#151515;border:0;border-radius:7px;padding:9px 12px;font-weight:bold}
+.secondary{background:#202a3d;color:#e9edf5;border:1px solid #35415a;border-radius:7px;padding:9px 12px}
+.status{font-size:11px;color:var(--green)}
+input,select{background:#0c1322;color:white;border:1px solid var(--line);padding:11px;border-radius:7px;width:100%;margin:7px 0}
+.progress{height:7px;background:#26334a;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress span{display:block;background:var(--gold);height:100%;width:35%}
+.hidden{display:none}
+footer{padding:25px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:750px){
+ aside{width:65px;padding:12px 5px}
+ .nav{font-size:0;text-align:center;padding:14px 2px}
+ .nav::first-letter{font-size:17px}
+ main{padding:17px 12px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .two{grid-template-columns:1fr}
+ header{padding:0 12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><span>◈</span> SIMPANG ANIMATION HQ</div>
+ <small>FOUNDER CONTROL</small>
+</header>
+<div class="layout">
+<aside>
+ <button class="nav active" onclick="show('dashboard',this)">▦ Dashboard</button>
+ <button class="nav" onclick="show('workforce',this)">♙ AI Workforce</button>
+ <button class="nav" onclick="show('projects',this)">▣ Projects</button>
+ <button class="nav" onclick="show('production',this)">✦ Production</button>
+ <button class="nav" onclick="show('finance',this)">◫ Finance</button>
+ <button class="nav" onclick="show('approval',this)">✓ Approvals</button>
+ <button class="nav" onclick="show('reports',this)">▤ Reports</button>
+</aside>
+<main>
+<section id="dashboard">
+ <div class="top"><div><h1>Founder Dashboard</h1><p>Selamat datang di pusat kendali SIMPANG.</p></div><span class="tag">● SYSTEM ONLINE DEMO</span></div>
+ <div class="grid">
+  <div class="card"><p>AI Employees</p><div class="metric gold">10</div><small class="muted">Direncanakan</small></div>
+  <div class="card"><p>Active Projects</p><div class="metric">01</div><small class="muted">Workspace awal</small></div>
+  <div class="card"><p>Pending Approvals</p><div class="metric" id="pendingCount">02</div><small class="muted">Menunggu Founder</small></div>
+  <div class="card"><p>Production Status</p><div class="metric">0%</div><small class="muted">Belum terhubung</small></div>
+ </div>
+ <div class="two">
+  <div class="card"><h2>Company Overview</h2><p>Prioritas perusahaan</p><div class="item"><span>Fondasi sistem perusahaan</span><span class="status">In progress</span></div><div class="item"><span>AI Workforce setup</span><span class="gold">Planned</span></div><div class="item"><span>Production pipeline</span><span class="gold">Planned</span></div><div class="item"><span>Cloud integration</span><span class="gold">Planned</span></div></div>
+  <div class="card"><h2>Founder Control Center</h2><p>Keputusan penting membutuhkan persetujuan Founder.</p><div class="metric gold" id="approvalMetric">02</div><button class="action" onclick="showById('approval')">Review approvals →</button></div>
+ </div>
+ <div class="section card"><h2>Recent Activity</h2><div id="activity"><div class="item">SIMPANG HQ workspace dibuat <span class="status">Today</span></div><div class="item">Founder dashboard tersedia <span class="status">Today</span></div></div></div>
+</section>
+
+<section id="workforce" class="hidden">
+ <h1>AI Workforce</h1><p>Struktur 10 posisi AI untuk operasional perusahaan.</p>
+ <div class="grid" id="staff"></div>
+</section>
+
+<section id="projects" class="hidden">
+ <h1>Project Management</h1><p>Kelola proyek dan pekerjaan perusahaan.</p>
+ <div class="card"><h2>Buat proyek baru</h2><input id="projectName" placeholder="Nama proyek"><button class="action" onclick="addProject()">+ Tambah proyek</button></div>
+ <div class="section card"><h2>Daftar proyek</h2><div id="projectList"><div class="item">SIMPANG ANIMATION HQ — Pembangunan sistem <span class="status">Active</span></div></div></div>
+</section>
+
+<section id="production" class="hidden">
+ <h1>Production Studio</h1><p>Pusat alur kerja produksi animasi.</p>
+ <div class="card">
+  <h2>Production Pipeline</h2>
+  <div class="item">01. Concept & Research <span class="gold">Planned</span></div>
+  <div class="item">02. Scriptwriting <span class="gold">Planned</span></div>
+  <div class="item">03. Storyboard <span class="gold">Planned</span></div>
+  <div class="item">04. Design & Animation <span class="gold">Planned</span></div>
+  <div class="item">05. Editing & Delivery <span class="gold">Planned</span></div>
+  <p>Pipeline ini merupakan rancangan awal. Mesin produksi belum terintegrasi.</p>
+ </div>
+</section>
+
+<section id="finance" class="hidden">
+ <h1>Finance Dashboard</h1><p>Pusat pencatatan keuangan perusahaan.</p>
+ <div class="grid"><div class="card"><p>Total Income</p><div class="metric">Rp 0</div></div><div class="card"><p>Total Expenses</p><div class="metric">Rp 0</div></div></div>
+ <div class="card"><h2>Financial Control</h2><p>Belum ada transaksi keuangan yang dicatat. Data keuangan aktual harus dimasukkan setelah sistem database tersedia.</p></div>
+</section>
+
+<section id="approval" class="hidden">
+ <h1>Founder Approval Center</h1><p>Persetujuan keputusan penting.</p>
+ <div class="card" id="approvalList">
+  <div class="item" id="a1"><div><b>Persetujuan struktur AI Workforce</b><p>Usulan struktur awal 10 posisi AI.</p></div><button class="action" onclick="decide('a1','Struktur AI Workforce')">Approve</button></div>
+  <div class="item" id="a2"><div><b>Persetujuan rancangan production pipeline</b><p>Usulan alur produksi animasi.</p></div><button class="action" onclick="decide('a2','Production pipeline')">Approve</button></div>
+ </div>
+</section>
+
+<section id="reports" class="hidden">
+ <h1>Company Reports</h1><p>Laporan aktivitas workspace.</p>
+ <div class="card"><h2>Daily Report</h2><div class="item">Workspace <span class="status">Created</span></div><div class="item">Dashboard <span class="status">Available</span></div><div class="item">Cloud database <span class="gold">Not connected</span></div><div class="item">AI execution <span class="gold">Not connected</span></div></div>
+</section>
+<footer>SIMPANG ANIMATION HQ · Founder-controlled company workspace · V1.0 DEMO</footer>
+</main>
+</div>
+<script>
+const sections=['dashboard','workforce','projects','production','finance','approval','reports'];
+function show(id,btn){sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));if(btn)btn.classList.add('active');}
+function showById(id){show(id,document.querySelector('.nav[onclick*="'+id+'"]'))}
+const staff=[
+['EX','Executive AI','Koordinasi manajemen'],['CR','Creative AI','Konsep dan ide kreatif'],['SC','Script AI','Naskah dan cerita'],['ST','Storyboard AI','Perencanaan visual'],['AN','Animation AI','Produksi animasi'],['DE','Design AI','Desain visual'],['ED','Editing AI','Penyuntingan'],['MK','Marketing AI','Pemasaran'],['FN','Finance AI','Administrasi keuangan'],['OP','Operations AI','Operasional perusahaan']];
+document.getElementById('staff').innerHTML=staff.map(s=>'<div class="card"><div class="person"><div class="avatar">'+s[0]+'</div><div><b>'+s[1]+'</b><small>'+s[2]+'</small></div></div><p class="gold">● Planned — belum aktif</p></div>').join('');
+let count=2;
+function updateCount(){document.getElementById('pendingCount').textContent=String(count).padStart(2,'0');document.getElementById('approvalMetric').textContent=String(count).padStart(2,'0')}
+function decide(id,name){const el=document.getElementById(id);el.innerHTML='<b>'+name+'</b><span class="status">Approved by Founder</span>';count--;updateCount();document.getElementById('activity').innerHTML+='<div class="item">'+name+' disetujui Founder <span class="status">Approved</span></div>'}
+function addProject(){const input=document.getElementById('projectName');if(!input.value.trim())return alert('Masukkan nama proyek.');const d=document.createElement('div');d.className='item';d.textContent=input.value+' — New project';document.getElementById('projectList').appendChild(d);document.getElementById('activity').innerHTML+='<div class="item">Proyek '+input.value+' ditambahkan <span class="status">Created</span></div>';input.value='';}
+</script>
+</body>
+</html>
+
